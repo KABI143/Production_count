@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Settings</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("show");
+            document.getElementById("backdrop").classList.toggle("show");
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="backdrop" id="backdrop" onclick="toggleSidebar()"></div>
+
+    <div class="sidebar" id="sidebar">
+        <a href="/">📊 Dashboard</a>
+        <a href="/settings">⚙ Settings</a>
+        <a href="/report">📝 Report</a>
+    </div>
+
+    <div class="header">
+        <span class="menu-btn" onclick="toggleSidebar()">☰</span>
+        <h1>⚙ Production Settings</h1>
+    </div>
+
+    <div class="main">
+
+        <!-- ADD ITEM FORM -->
+        <form action="/save_settings" method="POST" class="settings-form">
+
+            <label>Item Name</label>
+            <input type="text" name="item" required placeholder="Enter item name">
+
+            <label>Seconds Per Item</label>
+            <input type="number" name="seconds" required placeholder="Enter seconds per item">
+
+            <label>Total Count</label>
+            <input type="number" name="total_count" required placeholder="Enter total count">
+
+            <button type="submit" class="btn start">Add Item</button>
+        </form>
+
+        <h3 style="margin-top: 40px;">Current Queue:</h3>
+
+        <!-- QUEUE TABLE -->
+        <table class="queue-table">
+            <tr>
+                <th>#</th>
+                <th>Item Name</th>
+                <th>Seconds / Item</th>
+                <th>Target Count</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for item in production_data.items_queue %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ item.item }}</td>
+                <td>{{ item.seconds }}</td>
+                <td>{{ item.target_count }}</td>
+                <td>
+
+                    <!-- FIXED EDIT BUTTON -->
+                    <a class="edit-btn" href="/edit_item/{{ loop.index0 }}">Edit</a>
+
+                    <!-- DELETE BUTTON -->
+                    <a href="/delete_item/{{ loop.index0 }}" class="btn delete-btn">Delete</a>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="5">No items in queue</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</body>
+</html>

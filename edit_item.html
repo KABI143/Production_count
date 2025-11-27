@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Item</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="main">
+        <h2>Edit Item</h2>
+        <form action="" method="POST" class="settings-form">
+            <label>Item Name</label>
+            <input type="text" name="item" value="{{ item.item }}" required>
+
+            <label>Seconds Per Item</label>
+            <input type="number" name="seconds" value="{{ item.seconds }}" required>
+
+            <label>Total Count</label>
+            <input type="number" name="total_count" value="{{ item.target_count }}" required>
+
+            <button type="submit" class="btn start">Save Changes</button>
+        </form>
+        <a href="/settings" class="btn stop">Cancel</a>
+    </div>
+</body>
+</html>
